@@ -9,6 +9,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { AuthService } from '@app/core/services/auth/auth.service';
+import { AppConfigService } from '@app/core/services/app-config/app-config.service';
 import { MatTooltip } from '@angular/material/tooltip';
 import { MarkdownComponent } from 'ngx-markdown';
 import { UiCardComponent } from '@app/shared/components/ui/ui-card/ui-card.component';
@@ -37,6 +38,7 @@ import { environment } from '@environments/environment';
 })
 export class LlmCardComponent implements OnInit {
     private readonly authService = inject(AuthService);
+    private readonly appConfigService = inject(AppConfigService);
     private readonly router = inject(Router);
     private readonly destroyRef = inject(DestroyRef);
 
@@ -103,10 +105,14 @@ export class LlmCardComponent implements OnInit {
 
         // platform-wide
         if (this.type === 'platform-wide') {
-            const baseUrl =
+            const chatItem = this.appConfigService.sidenavMenu?.find(
+                (item: { id: string; url: string }) => item.id === 'chat'
+            );
+            const fallbackUrl =
                 environment.name === 'prod'
-                    ? 'https://genai.cloud.ai4eosc.eu' // TODO: check if this url is ready when uploading to production
+                    ? 'https://genai.cloud.ai4eosc.eu'
                     : 'https://genai.dev.ai4eosc.eu';
+            const baseUrl = (chatItem?.url || fallbackUrl).replace(/\/+$/, '');
 
             const url = `${baseUrl}/chat?model=${encodeURIComponent(this.llm.id)}`;
             window.open(url);

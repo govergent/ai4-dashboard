@@ -45,7 +45,7 @@ export class ServicesTabComponent implements OnInit {
         const url =
             this.appConfigService.projectName === 'iMagine'
                 ? 'https://mlflow.cloud.imagine-ai.eu/signup'
-                : 'https://mlflow.cloud.ai4eosc.eu/signup';
+                : 'https://mlflow.arena.governify.io';
         window.open(url);
     }
 

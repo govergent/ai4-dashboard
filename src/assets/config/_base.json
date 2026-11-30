@@ -4,7 +4,7 @@
         {
             "id": "chat",
             "name": "SIDENAV.LLM-CHAT",
-            "url": "https://genai.dev.ai4eosc.eu/",
+            "url": "https://genai.arena.governify.io/",
             "desc": "Provides an interactive chat interface powered by Large Language Models (LLMs) to answer questions, summarize documents, generate code suggestions and assist with research tasks. Users can also interact with the AI4EOSC documentation through a dedicated assistant that provides context-aware answers."
         },
         {
@@ -16,7 +16,7 @@
         {
             "id": "experiment",
             "name": "SIDENAV.EXPERIMENT-TRACKING",
-            "url": "https://mlflow.cloud.ai4eosc.eu",
+            "url": "https://mlflow.arena.governify.io",
             "desc": "Enables users to track and monitor machine learning experiments using MLflow. It helps record training metrics and results, compare different runs, and improve the reproducibility and management of model development."
         },
         {
